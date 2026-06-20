@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: tasks-postgres
+    restart: unless-stopped
+    env_file:
+      - ./env/postgres.env
+    volumes:
+      - tasks_pgdata:/var/lib/postgresql/data
+    networks:
+      - tasks_network
+
+  backend:
+    build:
+      context: ./server
+    container_name: tasks-backend
+    restart: unless-stopped
+    env_file:
+      - ./env/backend.env
+    ports:
+      - "5050:5050"
+    depends_on:
+      - postgres
+    networks:
+      - tasks_network
+
+volumes:
+  tasks_pgdata:
+
+networks:
+  tasks_network:
