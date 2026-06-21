@@ -3,6 +3,10 @@
     {
       "source": "/api/:path*",
       "destination": "http://app.alpha.openscaler.net:9311/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
